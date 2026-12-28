@@ -228,5 +228,6 @@ function setLang(l){
   setLang(localStorage.getItem("lang")||"hinglish");
   </script>
   <style>.lang{position:static!important;margin:12px 18px 0 auto!important;width:fit-content}</style>
+  <script>let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace('Paisa kam hai, hausla nahi.','@@@').replace('Paise ki chinta mat karo,','Paisa kam hai,').replace('hausla sabse badi fee hai.','hausla nahi.').replace('@@@','Paise ki chinta mat karo, kyunki hausla sabse badi fee hai.')}</script>
   </body>
   </html>
