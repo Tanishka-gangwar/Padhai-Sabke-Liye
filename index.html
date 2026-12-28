@@ -148,5 +148,86 @@ footer .last{color:#ffc400;font-weight:900;margin-top:9px}
 <a href="#"><span>📝</span>Notes</a>
 <a href="#maqsad"><span>•••</span>More</a>
 </nav>
-</body>
-</html>
+  <div class="lang">
+<button onclick="setLang('hinglish')">Hinglish</button>
+<button onclick="setLang('english')">English</button>
+<button onclick="setLang('hindi')">हिंदी</button>
+</div>
+<style>
+.lang{position:fixed;right:12px;bottom:86px;background:#062a6b;border-radius:24px;padding:5px;z-index:10;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.lang button{border:0;background:transparent;color:#fff;font-weight:bold;padding:7px 11px;border-radius:18px}
+.lang button.on{background:#ffc400;color:#062a6b}
+</style>
+<script>
+const T={
+"FREE LEARNING":{e:"FREE LEARNING",h:"मुफ़्त पढ़ाई"},
+"★ FREE NOTES • CLASS 6 TO 10":{e:"★ FREE NOTES • CLASS 6 TO 10",h:"★ मुफ़्त नोट्स • कक्षा 6 से 10"},
+"Hardship tumhari kamzori nahi, tumhari strength banegi.":{e:"Hardship is not your weakness, it will become your strength.",h:"मुश्किल तुम्हारी कमज़ोरी नहीं, तुम्हारी ताक़त बनेगी।"},
+"CBSE se ICSE aane wale bachcho ke liye asaan notes aur sahi raasta, bilkul free.":{e:"Easy notes and the right path for students moving from CBSE to ICSE, completely free.",h:"CBSE से ICSE आने वाले बच्चों के लिए आसान नोट्स और सही रास्ता, बिल्कुल मुफ़्त।"},
+"Paisa kam hai, hausla kam nahi.":{e:"Money is less, courage is not.",h:"पैसा कम है, हौसला कम नहीं।"},
+"Start Learning →":{e:"Start Learning →",h:"पढ़ना शुरू करो →"},
+"Hamara Maqsad":{e:"Our Mission",h:"हमारा मक़सद"},
+"🔍 Search topics, chapters, subjects...":{e:"🔍 Search topics, chapters, subjects...",h:"🔍 विषय, अध्याय खोजो..."},
+"Explore":{e:"Explore",h:"चुनो"},
+"Subjects":{e:"Subjects",h:"विषय"},
+"Jo padhna hai, woh chuno":{e:"Choose what you want to study",h:"जो पढ़ना है, वह चुनो"},
+"Numbers, Algebra, Geometry":{e:"Numbers, Algebra, Geometry",h:"संख्या, बीजगणित, ज्यामिति"},
+"Physics, Chemistry, Biology":{e:"Physics, Chemistry, Biology",h:"भौतिकी, रसायन, जीव विज्ञान"},
+"Grammar, Writing, Literature":{e:"Grammar, Writing, Literature",h:"व्याकरण, लेखन, साहित्य"},
+"History, Geography, Civics":{e:"History, Geography, Civics",h:"इतिहास, भूगोल, नागरिक शास्त्र"},
+"Why":{e:"Why",h:"क्यों"},
+"Padhai Sabke Liye?":{e:"Padhai Sabke Liye?",h:"पढ़ाई सबके लिए?"},
+"Kyunki har student deserve karta hai quality education, chahe paisa kam ho ya resources kam.":{e:"Because every student deserves quality education, no matter how little money or resources they have.",h:"क्योंकि हर छात्र अच्छी शिक्षा का हक़दार है, चाहे पैसा कम हो या साधन कम।"},
+"100% Free Education":{e:"100% Free Education",h:"100% मुफ़्त शिक्षा"},
+"Koi hidden charges nahi. Saara content bilkul free, notes, videos aur PDFs.":{e:"No hidden charges. All content is completely free: notes, videos and PDFs.",h:"कोई छिपा शुल्क नहीं। सारा कंटेंट बिल्कुल मुफ़्त है: नोट्स, वीडियो और PDF।"},
+"Padhai Har Student Ke Liye":{e:"Education for Every Student",h:"पढ़ाई हर छात्र के लिए"},
+"Gaon ho ya sheher, har bacche tak pahunchne wala content.":{e:"Village or city, content that reaches every child.",h:"गाँव हो या शहर, हर बच्चे तक पहुँचने वाला कंटेंट।"},
+"Simple Hindi + English":{e:"Simple Hindi + English",h:"आसान हिंदी + अंग्रेज़ी"},
+"Complex topics ko aasan bhasha mein samjhaya gaya hai.":{e:"Complex topics explained in simple language.",h:"कठिन विषयों को आसान भाषा में समझाया गया है।"},
+"Notes + Videos + Practice":{e:"Notes + Videos + Practice",h:"नोट्स + वीडियो + अभ्यास"},
+"Chapter-wise notes, MCQs aur previous year questions ke saath.":{e:"Chapter-wise notes, MCQs and previous year questions.",h:"अध्याय के हिसाब से नोट्स, MCQ और पिछले साल के प्रश्न।"},
+"Popular":{e:"Popular",h:"लोकप्रिय"},
+"This Week":{e:"This Week",h:"इस हफ़्ते"},
+"Sabse zyada padha ja raha hai":{e:"Most read right now",h:"सबसे ज़्यादा पढ़ा जा रहा है"},
+"Algebra aur Geometry":{e:"Algebra and Geometry",h:"बीजगणित और ज्यामिति"},
+"Diagram ke saath":{e:"With diagrams",h:"चित्रों के साथ"},
+"Grammar asaan me":{e:"Grammar made easy",h:"आसान व्याकरण"},
+"PREFACE":{e:"PREFACE",h:"प्रस्तावना"},
+"Har bachcha mehngi coaching aur moti moti kitaabein nahi le sakta. Par iska matlab yeh nahi ki woh peeche reh jaye.":{e:"Not every child can afford expensive coaching and thick books. But that does not mean they should be left behind.",h:"हर बच्चा महँगी कोचिंग और मोटी-मोटी किताबें नहीं ले सकता। पर इसका मतलब यह नहीं कि वह पीछे रह जाए।"},
+"Yeh website unhi bachcho ke liye hai. Yahan har topic asaan bhasha me milega, bilkul free, bina kisi shart ke.":{e:"This website is for those children. Every topic here is in simple language, completely free, with no conditions.",h:"यह वेबसाइट उन्हीं बच्चों के लिए है। यहाँ हर विषय आसान भाषा में मिलेगा, बिल्कुल मुफ़्त, बिना किसी शर्त के।"},
+"\"Education har kisi ka haq hai, privilege nahi.\"":{e:"\"Education is everyone's right, not a privilege.\"",h:"\"शिक्षा हर किसी का हक़ है, विशेषाधिकार नहीं।\""},
+"Agar tum CBSE se ICSE aaye ho aur sab kuch naya aur mushkil lag raha hai, toh tum sahi jagah par ho. Yahi dikkat meri bhi thi.":{e:"If you have moved from CBSE to ICSE and everything feels new and difficult, you are in the right place. I faced the same problem.",h:"अगर तुम CBSE से ICSE आए हो और सब कुछ नया और मुश्किल लग रहा है, तो तुम सही जगह पर हो। यही दिक्कत मेरी भी थी।"},
+"Paise ki chinta mat karo,":{e:"Do not worry about money,",h:"पैसे की चिंता मत करो,"},
+"kyunki hausla sabse badi fee hai.":{e:"because courage is the biggest fee.",h:"क्योंकि हौसला सबसे बड़ी फ़ीस है।"},
+"— Team Padhai Sabke Liye":{e:"— Team Padhai Sabke Liye",h:"— टीम पढ़ाई सबके लिए"},
+"Read Our Story →":{e:"Read Our Story →",h:"हमारी कहानी पढ़ो →"},
+"Our":{e:"Our",h:"हमारी"},
+"Story":{e:"Story",h:"कहानी"},
+"Meri kahani":{e:"My story",h:"मेरी कहानी"},
+"Har ghar tak quality education, bina kisi rukaawat ke.":{e:"Quality education for every home, without any barrier.",h:"हर घर तक अच्छी शिक्षा, बिना किसी रुकावट के।"},
+"Home":{e:"Home",h:"होम"},
+"Videos":{e:"Videos",h:"वीडियो"},
+"Notes":{e:"Notes",h:"नोट्स"},
+"More":{e:"More",h:"और"}
+};
+let nodes=[];
+document.querySelectorAll("body *").forEach(el=>{
+  if(el.children.length===0 && el.textContent.trim() && !el.closest(".lang")){
+    nodes.push({el:el,orig:el.textContent.trim()});
+  }
+});
+function setLang(l){
+  localStorage.setItem("lang",l);
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.remove("on"));
+  document.querySelectorAll(".lang button").forEach(b=>{
+    if(b.textContent.toLowerCase()===l || (l==="hindi"&&b.textContent==="हिंदी"))b.classList.add("on");
+  });
+  nodes.forEach(n=>{
+    if(l==="hinglish"){n.el.textContent=n.orig;}
+    else if(T[n.orig]){n.el.textContent=l==="english"?T[n.orig].e:T[n.orig].h;}
+  });
+}
+  setLang(localStorage.getItem("lang")||"hinglish");
+  </script>
+  </body>
+  </html>
