@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padhai Sabke Liye - Education for Everyone</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f7fb;color:#17233b;font-size:17px;line-height:1.6}
+header{background:#123a7a;color:white;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:34px}
+header p{margin:8px 0 0}
+main{max-width:850px;margin:auto;padding:18px}
+.box,.card{background:white;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 2px 8px #0001}
+button{background:#123a7a;color:white;border:0;border-radius:20px;padding:9px 15px;margin:4px;font-size:16px}
+button.light{background:#e7eefb;color:#123a7a}
+input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #b9c6dc;border-radius:10px;font-size:17px}
+.tag{display:inline-block;background:#fff0d6;color:#8a5200;padding:2px 10px;border-radius:15px;font-size:14px}
+.hindi{color:#555;font-style:italic}
+.answer{display:none;background:#eef7ee;padding:12px;border-radius:10px}
+footer{text-align:center;padding:25px;color:#555}
+</style>
+</head>
+<body>
+<header>
+<h1>Padhai Sabke Liye</h1>
+<p>Education for Everyone</p>
+<p>Free notes for students who want to study but cannot afford private tutoring.</p>
+<p class="hindi">Paise ki kami padhai ki kami nahi honi chahiye.</p>
+</header>
+
+<main>
+<section class="box">
+<h2>Yeh website kiske liye hai?</h2>
+<p>This website is for every student who wants to study but does not have money for tuition or costly books. Here topics are explained in simple English, step by step, for a student studying alone on a phone.</p>
+<p>Special help is given to students who switch boards, from CBSE Class 8 to ICSE Class 9, because in that jump many basic concepts are missed.</p>
+<p class="hindi">Matlab dikkat tumhari nahi hai, dikkat us jump ki hai.</p>
+</section>
+
+<section class="box">
+<h2>Topics dhundho</h2>
+<input id="search" placeholder="Topic ka naam likho, jaise logarithm">
+<div>
+<button onclick="filterTopics('All')">All</button>
+<button onclick="filterTopics('Maths')">Maths</button>
+<button onclick="filterTopics('English')">English</button>
+<button onclick="filterTopics('Science')">Science</button>
+</div>
+</section>
+
+<div id="topics"></div>
+
+<section class="box">
+<h2>About Me</h2>
+<p><b>[MY NAME]</b></p>
+<p>[MY STORY]</p>
+</section>
+
+<section class="box">
+<h2>Resources</h2>
+<p>Official syllabus aur free books ke link yahan aayenge.</p>
+<p>[LINK 1]</p>
+<p>[LINK 2]</p>
+</section>
+</main>
+
+<footer>Padhai Sabke Liye - free for every student</footer>
+
+<script>
+// NAYA TOPIC JODNA HAI TOH ek poora block copy karo,
+// comma lagao, aur sirf quotes ke andar wale shabd badal do.
+const TOPICS = [
+{subject:"Maths",title:"Logarithms",
+cbse:"In Class 8 you learnt exponents, like 2 ki power 3 = 8.",
+icse:"ICSE asks the opposite question. 2 ki power kitni ho ki 8 bane? That power is the logarithm. log 8 base 2 = 3.",
+firstLearn:"Exponents ke niyam pehle pakke karo, logarithm unhi ka ulta hai.",
+practice:["log 100 base 10 = ?","log 27 base 3 = ?","Agar log x base 2 = 4, toh x = ?"],
+answers:["2, kyunki 10 ki power 2 = 100","3, kyunki 3 ki power 3 = 27","16, kyunki 2 ki power 4 = 16"]},
+{subject:"Maths",title:"Simultaneous Linear Equations",
+cbse:"In Class 8 you solved one equation with one unknown, like x + 5 = 12.",
+icse:"Now there are two unknowns, x and y, and two equations together. One equation alone cannot give the answer.",
+firstLearn:"Ek equation se x ko y ke roop me likhna seekho, phir dusri me daal do.",
+practice:["x + y = 10, x - y = 2. x aur y batao.","2x + y = 7, x + y = 4. x batao.","x + 2y = 8, x = 2. y batao."],
+answers:["x = 6, y = 4","x = 3","y = 3"]},
+{subject:"English",title:"Julius Caesar - Pehli Baar Shakespeare",
+cbse:"In Class 8 English was one paper with short stories and poems.",
+icse:"ICSE has two English papers. Literature is separate, and Julius Caesar is a full play in old English.",
+firstLearn:"Pehle kahani samjho aaj ki English me, phir original line padho.",
+practice:["Caesar ko maarne ki saazish kyun hui?","Brutus Caesar ka dost tha ya dushman?","Cassius Brutus ko kaise manata hai?"],
+answers:["Logo ko darr tha Caesar raja ban jayega","Dost tha, isiliye uska waar sabse zyada chubha","Woh kehta hai Caesar tumse bada nahi hai"]},
+{subject:"English",title:"Transformation of Sentences",
+cbse:"In Class 8 grammar was mostly fill in the blanks.",
+icse:"ICSE asks you to change the sentence without changing its meaning. Active to passive, direct to indirect.",
+firstLearn:"Pehle matlab pakdo, phir niyam lagao. Matlab badla toh number gaya.",
+practice:["Change to passive: She wrote a letter.","Remove too: He is too weak to walk.","Change to indirect: He said, I am ill."],
+answers:["A letter was written by her.","He is so weak that he cannot walk.","He said that he was ill."]},
+{subject:"Science",title:"Physics - Equations of Motion",
+cbse:"In Class 8 you learnt speed = distance / time. One formula.",
+icse:"Physics is now a separate paper. Motion has three equations: v = u + at, s = ut + half at square, v square = u square + 2as.",
+firstLearn:"u matlab shuru ki speed, v aakhiri speed, a acceleration, t time, s distance.",
+practice:["u = 0, a = 2, t = 5. v batao.","u = 10, v = 20, t = 2. a batao.","Gaadi ruki hui hai, u kitna hoga?"],
+answers:["v = 10 m/s","a = 5 m/s square","u = 0"]},
+{subject:"Science",title:"Chemistry - Atomic Structure",
+cbse:"In Class 8 atoms were only named. Atom matlab sabse chhota hissa.",
+icse:"Chemistry is now separate. You must know protons, neutrons, electrons, atomic number and mass number.",
+firstLearn:"Atomic number = protons ki sankhya. Bas yahi ek line aadha chapter hai.",
+practice:["Carbon ka atomic number 6 hai. Protons kitne?","Mass number 12, protons 6. Neutrons kitne?","Pehle shell me zyada se zyada kitne electron?"],
+answers:["6","6","2"]}
+];
+
+let current = "All";
+function showTopics(){
+  const word = document.getElementById("search").value.toLowerCase();
+  const box = document.getElementById("topics");
+  box.innerHTML = "";
+  TOPICS.filter(t => (current==="All" || t.subject===current) && t.title.toLowerCase().includes(word))
+  .forEach((t,i)=>{
+    box.innerHTML += `<article class="card">
+      <span class="tag">${t.subject}</span>
+      <h3>${t.title}</h3>
+      <p><b>CBSE Class 8 me:</b> ${t.cbse}</p>
+      <p><b>ICSE Class 9 me naya:</b> ${t.icse}</p>
+      <p><b>Pehle yeh seekho:</b> ${t.firstLearn}</p>
+      <p><b>Khud try karo:</b></p>
+      <ol>${t.practice.map(q=>`<li>${q}</li>`).join("")}</ol>
+      <button class="light" onclick="document.getElementById('a${i}').style.display='block'">Show answer</button>
+      <div class="answer" id="a${i}"><ol>${t.answers.map(a=>`<li>${a}</li>`).join("")}</ol></div>
+    </article>`;
+  });
+}
+  function filterTopics(s){ current = s; showTopics(); }
+  document.getElementById("search").addEventListener("input", showTopics);
+showTopics();
+</script>
+</body>
+</html>
