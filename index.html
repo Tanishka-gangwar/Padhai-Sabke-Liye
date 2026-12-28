@@ -5,64 +5,148 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Padhai Sabke Liye</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
-body{background:#fff;color:#111}
-header{background:#111;color:#fff;text-align:center;padding:55px 20px 45px}
-header .small{letter-spacing:4px;font-size:12px;text-transform:uppercase;color:#bbb}
-header h1{font-size:42px;margin:12px 0;font-weight:normal}
-header .line{width:60px;height:2px;background:#fff;margin:18px auto}
-header p{color:#ddd;font-size:16px}
-header .hardship{margin-top:22px;font-size:19px;font-weight:bold;color:#fff;border:1px solid #fff;display:inline-block;padding:10px 18px;border-radius:30px}
-section{max-width:800px;margin:auto;padding:40px 20px}
-h2{font-size:28px;font-weight:normal;text-align:center;margin-bottom:8px}
-.sub{text-align:center;color:#666;margin-bottom:28px;font-size:15px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{border:1.5px solid #111;border-radius:18px;padding:26px 18px;text-align:center;text-decoration:none;color:#111;transition:.2s}
-.card:hover{background:#111;color:#fff}
-.card .icon{font-size:34px;display:block;margin-bottom:10px}
-.card b{font-size:19px;display:block;margin-bottom:6px}
-.card span{font-size:14px;color:#666}
-.card:hover span{color:#ccc}
-.preface{background:#111;color:#fff;border-radius:22px;padding:34px 26px;line-height:1.8;font-size:16px}
-.preface h2{color:#fff}
-.about{text-align:center;line-height:1.8;color:#333}
-footer{background:#111;color:#bbb;text-align:center;padding:26px 20px;font-size:14px}
-footer b{color:#fff}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#fff;color:#1c2b4a;line-height:1.6;padding-bottom:78px}
+.top{background:#062a6b;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:13px 18px}
+.top b{font-size:18px}.top b span{color:#ffc400}
+.top small{display:block;font-size:9px;letter-spacing:2px;color:#bcd0f5}
+.hero{background:linear-gradient(160deg,#062a6b,#0a3d94);color:#fff;padding:34px 20px 42px;border-radius:0 0 32px 32px;text-align:left}
+.kids{font-size:64px;text-align:center;margin-bottom:8px}
+.badge{display:inline-block;border:1px solid #ffc400;color:#ffd94d;font-size:11px;padding:6px 12px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-size:46px;line-height:1.08;font-weight:900}
+.hero h1 span{color:#ffc400}
+.hard{color:#ffd94d;font-style:italic;font-size:18px;margin:14px 0 8px}
+.hero p{color:#d7e4fb}
+.paisa{margin-top:18px;display:inline-block;background:#ffc400;color:#062a6b;font-weight:900;font-size:18px;padding:12px 20px;border-radius:28px}
+.btn{display:inline-block;margin-top:16px;margin-right:8px;background:#fff;color:#062a6b;font-weight:bold;text-decoration:none;padding:11px 18px;border-radius:24px}
+.btn2{background:transparent;color:#fff;border:1.5px solid #fff}
+.search{margin:-22px 18px 0;background:#fff;border-radius:28px;box-shadow:0 10px 26px rgba(10,40,100,.16);padding:15px 20px;color:#8a97ad;position:relative}
+section{padding:38px 18px 6px;max-width:860px;margin:auto}
+h2{font-size:27px;color:#062a6b}
+h2 u{text-decoration-color:#ffc400;text-decoration-thickness:4px}
+.sub{color:#64748f;margin:4px 0 20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border-radius:18px;padding:20px 16px;text-decoration:none;color:#1c2b4a}
+.card .icon{font-size:32px;display:block;margin-bottom:7px}
+.card b{font-size:19px;display:block}
+.card span{font-size:13px;color:#64748f}
+.blue{background:#e3edff}.green{background:#e0f3e4}.pink{background:#ffe6ec}.orange{background:#ffedd6}
+.whywrap{background:#eaf2ff;margin-top:34px;padding-bottom:34px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wbox{background:#fff;border-radius:18px;padding:20px 16px;box-shadow:0 6px 18px rgba(10,40,100,.07)}
+.wbox .logo{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:10px}
+.wbox b{display:block;font-size:16px;color:#062a6b;margin-bottom:5px}
+.wbox p{font-size:13px;color:#64748f}
+.pop{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.pcard{border-radius:16px;padding:16px 12px;text-align:center}
+.pcard .icon{font-size:30px;display:block}
+.pcard b{font-size:14px;display:block;margin:6px 0 3px}
+.pcard span{font-size:12px;color:#64748f}
+.yellow{background:#fff3cf}.sky{background:#e3edff}.cream{background:#fdf0e2}
+.maqsad{background:#fff8ec;border-radius:22px;padding:28px 22px;margin:34px 18px 0}
+.tag{color:#b8860b;font-size:12px;font-weight:bold;letter-spacing:2px}
+.maqsad h2{margin:5px 0 12px}
+.maqsad p{margin-bottom:12px;color:#3d4c68}
+.quote{background:#fff;border-left:5px solid #ffc400;border-radius:14px;padding:18px;margin:18px 0;font-size:19px;font-weight:900;color:#062a6b}
+.banner{margin:22px 18px 0;background:linear-gradient(150deg,#062a6b,#0a3d94);color:#fff;border-radius:24px;padding:30px 24px}
+.banner .q{color:#ffc400;font-size:34px;line-height:1}
+.banner .big{font-size:23px;font-weight:900}
+.banner .big span{color:#ffc400}
+.banner .team{color:#bcd0f5;margin:10px 0 16px}
+.banner .goal{font-size:44px;text-align:right}
+.read{display:inline-block;background:#ffc400;color:#062a6b;font-weight:900;text-decoration:none;padding:11px 18px;border-radius:24px}
+.story{background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 22px rgba(10,40,100,.08)}
+footer{margin-top:38px;background:#041e4e;color:#bcd0f5;text-align:center;padding:32px 18px}
+footer b{color:#fff;font-size:21px}footer b span{color:#ffc400}
+footer .last{color:#ffc400;font-weight:900;margin-top:9px}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3e9f4;display:flex;justify-content:space-around;padding:9px 0 12px;z-index:9}
+.bottom a{text-decoration:none;color:#64748f;font-size:11px;text-align:center}
+.bottom a span{display:block;font-size:20px}
+.bottom a.on{color:#062a6b;font-weight:bold}
 </style>
 </head>
 <body>
-<header>
-<div class="small">Free &bull; For Every Student</div>
-<h1>Padhai Sabke Liye</h1>
-<div class="line"></div>
-<p>CBSE se ICSE aane wale bachcho ke liye asaan notes aur topics</p>
-<div class="hardship">Hardship tumhari kamzori nahi, tumhari strength banegi.</div>
-</header>
+<div class="top"><div><b>📚 Padhai <span>Sabke Liye</span></b><small>FREE LEARNING</small></div><div>☰</div></div>
 
-<section>
-<h2>Subjects</h2>
+<header class="hero">
+<div class="kids">👧🏽📚👦🏽</div>
+<div class="badge">★ FREE NOTES • CLASS 6 TO 10</div>
+<h1>Padhai<br><span>Sabke</span> Liye.</h1>
+<p class="hard">Hardship tumhari kamzori nahi, tumhari strength banegi.</p>
+<p>CBSE se ICSE aane wale bachcho ke liye asaan notes aur sahi raasta, bilkul free.</p>
+<div class="paisa">Paisa kam hai, hausla kam nahi.</div><br>
+<a class="btn" href="#subjects">Start Learning →</a>
+<a class="btn btn2" href="#maqsad">Hamara Maqsad</a>
+</header>
+<div class="search">🔍 Search topics, chapters, subjects...</div>
+
+<section id="subjects">
+<h2>Explore <u>Subjects</u></h2>
 <p class="sub">Jo padhna hai, woh chuno</p>
 <div class="cards">
-<a class="card" href="#"><span class="icon">📐</span><b>Maths</b><span>Formula aur tricks</span></a>
-<a class="card" href="#"><span class="icon">🔬</span><b>Science</b><span>Diagram ke saath</span></a>
-<a class="card" href="#"><span class="icon">📖</span><b>English</b><span>Grammar asaan me</span></a>
-<a class="card" href="#"><span class="icon">🌍</span><b>Social Science</b><span>History, Geography</span></a>
+<a class="card blue" href="#"><span class="icon">📐</span><b>Maths</b><span>Numbers, Algebra, Geometry</span></a>
+<a class="card green" href="#"><span class="icon">🔬</span><b>Science</b><span>Physics, Chemistry, Biology</span></a>
+<a class="card pink" href="#"><span class="icon">📖</span><b>English</b><span>Grammar, Writing, Literature</span></a>
+<a class="card orange" href="#"><span class="icon">🌍</span><b>Social Science</b><span>History, Geography, Civics</span></a>
 </div>
 </section>
+
+<div class="whywrap"><section>
+<h2>Why <u>Padhai Sabke Liye?</u></h2>
+<p class="sub">Kyunki har student deserve karta hai quality education, chahe paisa kam ho ya resources kam.</p>
+<div class="why">
+<div class="wbox"><div class="logo" style="background:#fff3cf">₹</div><b>100% Free Education</b><p>Koi hidden charges nahi. Saara content bilkul free, notes, videos aur PDFs.</p></div>
+<div class="wbox"><div class="logo" style="background:#ffe6ec">❤️</div><b>Padhai Har Student Ke Liye</b><p>Gaon ho ya sheher, har bacche tak pahunchne wala content.</p></div>
+<div class="wbox"><div class="logo" style="background:#e3edff">📊</div><b>Simple Hindi + English</b><p>Complex topics ko aasan bhasha mein samjhaya gaya hai.</p></div>
+<div class="wbox"><div class="logo" style="background:#e0f3e4">✅</div><b>Notes + Videos + Practice</b><p>Chapter-wise notes, MCQs aur previous year questions ke saath.</p></div>
+</div>
+</section></div>
 
 <section>
-<div class="preface">
-<h2>Preface</h2>
-<p>Yeh website un bachcho ke liye hai jinke paas mehngi coaching aur kitabein nahi hain, par padhne ka hausla hai. Yahan har topic asaan bhasha me milega, bilkul free.</p>
+<h2>Popular <u>This Week</u></h2>
+<p class="sub">Sabse zyada padha ja raha hai</p>
+<div class="pop">
+<div class="pcard yellow"><span class="icon">📐</span><b>Maths</b><span>Algebra aur Geometry</span></div>
+<div class="pcard sky"><span class="icon">🔬</span><b>Science</b><span>Diagram ke saath</span></div>
+<div class="pcard cream"><span class="icon">📖</span><b>English</b><span>Grammar asaan me</span></div>
 </div>
 </section>
 
-<section class="about">
-<h2>About Me</h2>
+<div class="maqsad" id="maqsad">
+<div class="tag">PREFACE</div>
+<h2>Hamara Maqsad</h2>
+<p>Har bachcha mehngi coaching aur moti moti kitaabein nahi le sakta. Par iska matlab yeh nahi ki woh peeche reh jaye.</p>
+<p>Yeh website unhi bachcho ke liye hai. Yahan har topic asaan bhasha me milega, bilkul free, bina kisi shart ke.</p>
+<div class="quote">"Education har kisi ka haq hai, privilege nahi."</div>
+<p>Agar tum CBSE se ICSE aaye ho aur sab kuch naya aur mushkil lag raha hai, toh tum sahi jagah par ho. Yahi dikkat meri bhi thi.</p>
+</div>
+
+<div class="banner">
+<div class="q">❝</div>
+<div class="big">Paise ki chinta mat karo, <span>kyunki hausla sabse badi fee hai.</span></div>
+<p class="team">— Team Padhai Sabke Liye</p>
+<a class="read" href="#story">Read Our Story →</a>
+<div class="goal">🧒🏽🪜🚩</div>
+</div>
+
+<section id="story">
+<h2>Our <u>Story</u></h2>
 <p class="sub">Meri kahani</p>
-<p>[MY NAME]</p>
-<p>[MY STORY]</p>
+<div class="story"><p>[MY NAME]</p><p>[MY STORY]</p></div>
 </section>
-<footer><b>Padhai Sabke Liye</b><br>Padhai sabka haq hai.</footer>
+
+<footer>
+<b>Padhai <span>Sabke Liye</span></b>
+<p>Har ghar tak quality education, bina kisi rukaawat ke.</p>
+<div class="last">Paisa kam hai, hausla kam nahi.</div>
+</footer>
+
+<nav class="bottom">
+<a class="on" href="#"><span>🏠</span>Home</a>
+<a href="#subjects"><span>📚</span>Subjects</a>
+<a href="#"><span>▶️</span>Videos</a>
+<a href="#"><span>📝</span>Notes</a>
+<a href="#maqsad"><span>•••</span>More</a>
+</nav>
 </body>
 </html>
