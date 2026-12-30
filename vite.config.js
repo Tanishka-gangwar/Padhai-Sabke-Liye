@@ -1,20 +1,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+const isGitHubPages = process.env.GITHUB_ACTIONS === 'true' && !process.env.VERCEL;
+
 export default defineConfig({
-  base: process.env.GITHUB_ACTIONS === 'true' ? '/Padhai-Sabke-Liye/' : '/',
+  base: isGitHubPages ? '/Padhai-Sabke-Liye/' : '/',
   plugins: [react()],
   build: {
+    outDir: 'dist',
     target: 'es2020',
     cssCodeSplit: true,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom'],
-          motion: ['framer-motion'],
-          icons: ['lucide-react']
-        }
-      }
-    }
+    emptyOutDir: true
   }
 });
